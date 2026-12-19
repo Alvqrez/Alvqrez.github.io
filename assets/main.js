@@ -152,6 +152,27 @@
     subtree: true, childList: true, attributes: true, attributeFilter: ['aria-label', 'aria-pressed'],
   });
 
+  /* ---------- app recordings: the JPG shows first; the GIF replaces it near the screen ---------- */
+  const syncGif = (img) => {
+    const { gif, still } = img.dataset;
+    if (paused || reduce) { img.src = still; return; }
+    if (!('near' in img.dataset)) return;
+    const pre = new Image();
+    pre.onload = () => { if (!paused) img.src = gif; };
+    pre.src = gif;
+  };
+  const gifs = $$('[data-gif]');
+  gifs.forEach((img) => { img.dataset.still = img.getAttribute('src'); });
+  if (!reduce && 'IntersectionObserver' in window) {
+    const gio = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      gio.unobserve(e.target);
+      e.target.dataset.near = '';
+      syncGif(e.target);
+    }), { rootMargin: '300px 0px' });
+    gifs.forEach((img) => gio.observe(img));
+  }
+
   /* ---------- pause every loop (WCAG 2.2.2) ---------- */
   const toggle = $('[data-motion-toggle]');
   if (toggle) {
@@ -161,6 +182,7 @@
       root.classList.toggle('paused', paused);
       toggle.setAttribute('aria-pressed', String(paused));
       $('[data-motion-label]', toggle).textContent = paused ? 'Reanudar animaciones' : 'Pausar animaciones';
+      gifs.forEach(syncGif);
       // the Lia diagram has its own pause disc: press it so both agree
       $$('.dg-pause').forEach((b) => { if ((b.getAttribute('aria-pressed') === 'true') !== paused) b.click(); });
     });
