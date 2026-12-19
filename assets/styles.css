@@ -81,6 +81,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .btn--sm{min-height:40px;font-size:14px;padding-left:16px;gap:10px}
 .btn--sm .btn__icon{width:30px;height:30px}
 .btn[disabled]{pointer-events:none}
+.btn--text{padding:6px 20px;justify-content:center}
 
 .link{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:500;color:var(--ink);background:linear-gradient(var(--g),var(--g)) 0 calc(100% - 10px)/0 1px no-repeat;transition:background-size .6s var(--ease),color .3s var(--ease)}
 .link:hover{background-size:100% 1px;color:var(--g)}
